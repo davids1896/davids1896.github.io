@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洪戴维 · 清华大学 · 机器人研究</title>
+<meta name="description" content="洪戴维，清华大学电子工程系博士研究生，研究移动操纵、机器人学习与真机评测。">
+<meta property="og:title" content="洪戴维 · 清华大学 · 机器人研究">
+<meta property="og:description" content="洪戴维，清华大学电子工程系博士研究生，研究移动操纵、机器人学习与真机评测。">
+<meta property="og:image" content="https://davids1896.github.io/davidhong.jpg">
+<link rel="alternate" hreflang="en" href="https://davids1896.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://davids1896.github.io/zh.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="styles.css?v=261228">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E01MYK6N92"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-E01MYK6N92');
+</script>
+</head>
+<body id="home">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="assets/mark.svg" width="33" height="33" alt="">洪戴维</a>
+<nav aria-label="主导航"><a href="#projects">项目</a><a href="#research">研究</a><a href="#experience">经历</a><a href="#education">教育</a></nav>
+<div class="tools"><a id="locale" href="index.html" lang="en">English</a>
+<a class="cv" href="CV_David%20Hong.pdf" download>简历<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a></div>
+</div></header>
+<main class="wrap" id="main">
+<section id="about" class="intro">
+<div>
+<p class="kicker">清华大学 &nbsp; / &nbsp; 电子工程系博士研究生</p>
+<h1>洪戴维 <span>David Hong</span></h1>
+<p class="lead">我研究移动操纵，关注机器人如何在户外自主行走、抓取物体，以及遇到意外时怎样恢复任务。</p>
+<p>我是清华大学电子工程系博士生，曾任清华大学 ATEC 青云战队队长，在小米和北京智源人工智能研究院从事机器人学习与真机评测。</p>
+<div class="links socials"><a href="mailto:hdw26@mails.tsinghua.edu.cn"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h16v12H2z M2 5l8 6 8-6"/></svg>hdw26@mails.tsinghua.edu.cn</a><a href="https://github.com/davids1896">GitHub<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="https://scholar.google.com/citations?user=jE5917UAAAAJ&amp;hl=en">Scholar<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="https://space.bilibili.com/24088155">哔哩哔哩<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div>
+</div>
+<figure><img class="portrait" src="davidhong.jpg" alt="湖边的洪戴维" width="1310" height="1567" fetchpriority="high"></figure>
+</section>
+<h2 id="projects">代表项目</h2>
+<div class="projects">
+<article id="atec">
+  <img src="assets/trail.svg" width="760" height="350" alt="" loading="lazy">
+  <div class="label">ATEC 2026 · 清华青云战队队长</div>
+  <h3>山径自主导航与移动抓取</h3>
+  <p>我主导 TRON2 双足机器人的整机集成，接入 PiPER X 机械臂、深度相机、激光雷达和机载算力。实机单次巡路<strong>超过 200 米</strong>，途中<strong>自动恢复导航 9 次</strong>。</p>
+  <details><summary>项目细节<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M10 4v12"/></svg></summary><p>边界观测短暂超时曾导致任务退出。我让机器人停车保留任务，必要时原地搜路，校验边界和路径后再继续前进。我还带队开展 200 余次拾取与投放测试。增加腕部相机候选位姿后，30 组历史扫描中有可达、无碰撞观察位姿的样本从 18 组增至 28 组，可行率从 60% 提升至 93%。</p><div class="links"></div></details>
+</article><article id="realbench">
+  <img src="assets/bench.svg" width="760" height="350" alt="" loading="lazy">
+  <div class="label">北京智源 · 机器人学习</div>
+  <h3>RealBench 双平台真机评测</h3>
+  <p>我参与设计了 <strong>32 项真机操作任务</strong>，考察视觉定位、语言理解、精细操作和物理常识推理。在 Franka 3 单臂与松灵 Cobot Magic 双臂上开发数据处理、策略训练和推理工具。</p>
+  <details><summary>项目细节<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M10 4v12"/></svg></summary><p>我将 GELLO 遥操作接入采集程序，同步记录双视角 RGB-D、关节状态与末端位姿。采用 HDF5 存储和 JPEG 压缩，将约 30 秒的示范文件从约 9 GB 缩至约 170 MB。在两个平台上分别训练 DP3 策略，完成松灵双臂真机部署。</p><div class="links"><a href="https://github.com/davids1896/data_conversion_for_robot_data">数据转换代码<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></details>
+</article><article id="kuavo">
+  <video controls playsinline preload="none" aria-label="让 Kuavo 模仿人体动作" poster="assets/kuavo.webp"><source src="taiji.mp4" type="video/mp4"><a href="taiji.mp4">让 Kuavo 模仿人体动作</a></video>
+  <div class="label">北京智源 · 人形机器人</div>
+  <h3>让 Kuavo 模仿人体动作</h3>
+  <p>我用人体姿态跟踪驱动乐聚 Kuavo 4 Pro 完成太极动作。用 Quest 3 遥操作采集抓橙入盘示范，并标定双臂搬箱的抓放位置。</p>
+  <details><summary>项目细节<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M10 4v12"/></svg></summary><p>以彩色图时间戳为基准，对齐深度、手部状态、手臂指令与实测位姿，生成 iDP3 点云训练数据。搬箱时通过视觉标记定位纸箱和放置区，联调行为树和轨迹回放。</p><div class="links"><a href="https://github.com/davids1896/taiji_with_vision">太极控制代码<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></details>
+</article><article id="robomaster">
+  <video controls playsinline preload="none" aria-label="从底盘到云台的机器人控制" poster="assets/robomaster.webp"><source src="final%20war%20ver2.mp4" type="video/mp4"><a href="final%20war%20ver2.mp4">从底盘到云台的机器人控制</a></video>
+  <div class="label">RoboMaster · 上海交大与清华</div>
+  <h3>从底盘到云台的机器人控制</h3>
+  <p>我在上海交大交龙战队开发底盘、二轴云台与视觉自瞄控制，随队获 <strong>2021 年全国赛冠军</strong>。随后担任清华大学青云战队指导老师，主管电控与运营宣传。</p>
+  <details><summary>项目细节<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M10 4v12"/></svg></summary><p>在清华，我开发基于 STM32H723 的双路 CAN 控制框架，实现机械臂 8 台电机的分组调度，指导云台重力补偿与视觉自瞄联调。设计 8 项实机训练，以倒立摆和步兵云台为综合考核项目。</p><div class="links"><a href="https://www.bilibili.com/video/BV1HL411s7on">决赛录像<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="https://sjtu-robomaster-team.github.io/">交龙教程<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="https://github.com/SJTU-RoboMaster-Team">团队代码<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></details>
+</article></div><h2 id="research">研究工作</h2><div class="entry"><div class="date">环境感知</div><div><h3>用 3D 高斯泼溅评测山径感知</h3><div class="role">清华大学 · 2026</div><p>从近一亿个高斯中心抽样，与激光点云地面模型进行高程比对。沿 1.22 公里参考路线用 gsplat 渲染机器人视角 RGB-D 序列，评测道路分割与台阶检测。</p></div></div>
+<div class="entry"><div class="date">生成模型</div><div><h3>ASGDiffusion</h3><div class="role">共同一作 · 高分辨率图像生成</div><p>通过异步结构引导实现高分辨率图像多卡并行生成。我在 2048 × 2048 分辨率下评测 5 种基线方法和 4 组引导参数，计算 FID、IS 和 CLIP 分数。 <a href="https://github.com/davids1896/qualitative_metric_AIGC">评测代码<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></p></div></div>
+<div class="entry"><div class="date">高效推理</div><div><h3>DynamicLLM</h3><div class="role">共同一作 · 大语言模型动态稀疏化</div><p>我参与快分支蒸馏与门控训练，分别测量不同输入长度下前馈网络与完整模型的 CPU、GPU 推理耗时。</p></div></div>
+<h2 id="experience">项目与实习经历</h2><div class="entry"><div class="date">2026.04 – 2026.12</div><div><h3>清华大学 · ATEC</h3><div class="role">青云战队队长</div><p>负责青云、青岚两队招募，统筹青云六组研发，带队晋级香港总决赛。线上赛统筹行走运控、自主导航与越障状态机开发，用 Isaac Lab 的 100 条示范训练 ACT，完成三物体抓取入篮，L0 Task E 获 18/18 分。</p></div></div>
+<div class="entry"><div class="date">2025.08 – 2026.04</div><div><h3>清华大学 · RoboMaster</h3><div class="role">青云战队指导老师，主管电控与运营宣传</div></div></div>
+<div class="entry"><div class="date">2025.04 – 2025.08</div><div><h3>小米</h3><div class="role">算法工程师实习生</div><p>在 AgiBot World 数据集上训练 UniVLA 与 RDT，完成真机部署与跨场景精细操作评测。</p></div></div>
+<div class="entry"><div class="date">2024.10 – 2025.04</div><div><h3>北京智源人工智能研究院</h3><div class="role">算法实习生，机器人学习与真机评测</div></div></div>
+<div class="entry"><div class="date">2024.06 – 2024.10</div><div><h3>格灵深瞳</h3><div class="role">算法实习生，机器人遥操作与双目视频传输</div></div></div>
+<div class="entry"><div class="date">2024.03 – 2024.06</div><div><h3>鉴智机器人</h3><div class="role">算法实习生，视频理解与推理加速</div></div></div>
+<h2 id="education">教育经历</h2><div class="entry"><div class="date">2026.08 – 至今</div><div><h3>清华大学</h3><div class="role">电子工程系 · 博士研究生</div></div></div>
+<div class="entry"><div class="date">2023.09 – 2026.07</div><div><h3>北京大学</h3><div class="role">计算机学院 · 硕士 · HMI 实验室 · 导师 <a href="https://www.shanghangzhang.com/">张尚航教授<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></div></div>
+<div class="entry"><div class="date">2019.09 – 2023.06</div><div><h3>上海交通大学</h3><div class="role">计算机学院 · 学士 · 上海市政府奖学金 A 奖</div></div></div>
+<footer id="contact">
+<h2>联系我</h2>
+<p>欢迎交流机器人学习、户外实验，也欢迎约一场网球。</p>
+<div class="links"><a href="mailto:hdw26@mails.tsinghua.edu.cn"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h16v12H2z M2 5l8 6 8-6"/></svg>hdw26@mails.tsinghua.edu.cn</a><a href="https://www.linkedin.com/in/%E6%88%B4%E7%BB%B4-%E6%B4%AA-8329a2325/">LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="CV_David%20Hong.pdf" download>下载简历<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a><a class="top" href="#home">回到顶部<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l6-6 6 6m-6-6v13"/></svg></a></div>
+</footer>
+</main>
+<script>
+const locale = document.querySelector('#locale');
+const target = locale.getAttribute('href');
+function keepSection() {locale.href = target + location.hash;}
+keepSection();
+window.addEventListener('hashchange',keepSection);
+const aliases = {news:'experience',award:'robomaster',hobbies:'contact',service:'robomaster',publication:'research',publications:'research'};
+const anchor = aliases[location.hash.slice(1)];
+if (typeof anchor === 'string') document.getElementById(anchor).scrollIntoView();
+</script>
+</body>
+</html>
