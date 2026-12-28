@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xiaoyun on the trail · David Hong</title>
+<meta name="description" content="I led the team that built Xiaoyun, a biped that has to walk up to litter, stop safely, pick it up and carry it to a bin.">
+<meta property="og:title" content="Xiaoyun on the trail · David Hong">
+<meta property="og:description" content="I led the team that built Xiaoyun, a biped that has to walk up to litter, stop safely, pick it up and carry it to a bin.">
+<meta property="og:image" content="https://davids1896.github.io/davidhong.jpg">
+<link rel="alternate" hreflang="en" href="https://davids1896.github.io/atec.html">
+<link rel="alternate" hreflang="zh-CN" href="https://davids1896.github.io/atec-zh.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="styles.css?v=261228b">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E01MYK6N92"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-E01MYK6N92');
+</script>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">David Hong</a>
+<nav aria-label="Main"><a href="index.html#projects">Robots</a><a href="index.html#making">Side projects</a><a href="index.html#experience">Experience</a><a href="index.html#research">Research</a><a href="index.html#news">Highlights</a></nav>
+<div class="tools"><a id="locale" href="atec-zh.html" lang="zh-CN">中文</a>
+<a class="cv" href="David-Hong-CV.pdf" download>CV<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a></div>
+</div></header>
+<main id="main" class="wrap study">
+<a class="back" href="index.html#atec">← Selected projects</a>
+<div class="opening"><div><div class="label">Tsinghua · ATEC 2026 · Team captain</div><h1>Xiaoyun on the trail</h1><p class="lead">I led the team that built Xiaoyun, a biped that has to walk up to litter, stop safely, pick it up and carry it to a bin.</p></div>
+<img src="assets/trail.svg" width="760" height="350" alt=""></div>
+<nav class="contents" aria-label="In this project"><a href="#hardware">Hardware</a><a href="#navigation">Navigation</a><a href="#grasp">Manipulation</a><a href="#simulation">Simulation</a><a href="#team">Team</a></nav><section id="hardware" class="chapter"><div class="label">Hardware</div><div><h2>Fitting an arm onto a walking robot</h2><p>I integrated a PiPER X arm, depth cameras, LiDAR and a Jetson AGX Orin on a TRON2. The arm had to reach the ground without blocking the sensors. I designed the power distribution, cable harnesses and routing and helped set up the initial multi-camera calibration workflow.</p><p>The robot also needed a place to hold objects between pickup and disposal. I designed the onboard storage mechanism, modeled the parts and coordinated CNC machining, 3D printing and assembly.</p></div></section>
+<section id="navigation" class="chapter"><div class="label">Navigation</div><div><h2>A late observation used to end the run</h2><p>I led most of the outdoor navigation trials. Comparing controller states with sensor timestamps showed that a trail boundary estimate arriving just past the timeout could terminate a task even when odometry was current.</p><p>I changed the controller to stop but retain the task. It checks new boundaries and the route before resuming. When the route stays lost, the robot turns in place to search. I added a heading check to reject backward paths and combined StairNet with depth geometry for gait transitions.</p><div class="facts"><div><strong>200 m+</strong><span>Distance traveled</span></div><div><strong>9</strong><span>Autonomous resumptions</span></div><div><strong>9:50</strong><span>Elapsed time, min:sec</span></div></div><p>These measurements come from one outdoor run on December 8, including stops. I matched control states to ROS 2 poses and summed the distances between successive positions.</p></div></section>
+<section id="grasp" class="chapter"><div class="label">Manipulation</div><div><h2>Choosing where to look before grasping</h2><p>During preparations for the Yizhuang demo we tested the handoff from walking to arm control. I used LiDAR odometry to confirm that the robot had finished squatting and settled before the arm started moving. I also developed a streaming voice interface on Jetson Orin to trigger pickup and disposal.</p><p>A fixed wrist-camera viewpoint sometimes violated a joint limit or collided with the body. I added candidates at different heights and offsets, then checked inverse kinematics and collisions against the same 30 scans.</p><div class="bars"><div><span>Fixed pose</span><i style="--value:60%"></i><b>18/30 · 60%</b></div><div><span>Multiple poses</span><i style="--value:93%"></i><b>28/30 · 93%</b></div></div><p>The chart measures how often the arm could reach a collision-free observation pose. Our broader field campaign included over 200 subsystem and whole-robot tests. <a href="https://kfqgw.beijing.gov.cn/zwgkkfq/ztzl/lqztkfq/lqzx/zxxx/202612/t20261201_4961720.html">Yizhuang demonstration<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></p></div></section>
+<section id="simulation" class="chapter"><div class="label">Simulation</div><div><h2>Testing perception along a reconstructed trail</h2><p>I decoded nearly 100 million Gaussian centers from 168 3DGS tiles and compared sampled elevations with a LiDAR ground model. Using gsplat, I rendered RGB-D views along a 1.22 km reference route to evaluate trail segmentation and stair detection. In a separate localization study, I ran 1,568 ICP and GICP registration trials at 49 locations.</p><p>For the online round, I coordinated locomotion, navigation and the obstacle-crossing state machine. I collected 100 demonstrations in Isaac Lab and trained an ACT policy to place three objects in a basket with a Piper arm. It scored 18/18 on L0 Task E.</p></div></section>
+<section id="team" class="chapter"><div class="label">Team</div><div><h2>Two teams and three cities</h2><p>I recruited the members of TsingYun and Qinglan, led six groups on TsingYun and coordinated equipment sponsorship for both teams. We secured arms, cameras and LiDAR, and arranged lab access at Shanghai Jiao Tong University and the Hong Kong University of Science and Technology. I handled procurement, travel and cross-border equipment logistics.</p><p>I also maintained the team’s shared model gateway and GPU servers, including driver setup, scheduling and dataset migration. TsingYun reached the Hong Kong finals, where Qinglan won the overall championship. <a href="https://www.cpr.cuhk.edu.hk/sc/press/cuhks-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/">Finals report<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></p></div></section>
+<footer id="contact">
+<h2>Get in touch</h2>
+<p>Away from the lab, I play tennis and swim. If you’re building a robot, planning a field test or looking for a hitting partner, I’d love to hear from you.</p>
+<div class="links"><a href="mailto:hdw26@mails.tsinghua.edu.cn"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h16v12H2z M2 5l8 6 8-6"/></svg>hdw26@mails.tsinghua.edu.cn</a><a href="https://www.linkedin.com/in/%E6%88%B4%E7%BB%B4-%E6%B4%AA-8329a2325/">LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="David-Hong-CV.pdf" download>Download CV<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a><a class="top" href="#home">Back to top<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l6-6 6 6m-6-6v13"/></svg></a></div>
+</footer>
+</main>
+<script>
+const demo = document.querySelector('.demo');
+if (demo) demo.addEventListener('click', () => {
+  const open = demo.getAttribute('aria-pressed') !== 'true';
+  demo.setAttribute('aria-pressed',String(open));
+  for (const item of demo.children) item.hidden = !item.hidden;
+});
+const locale = document.querySelector('#locale');
+const target = locale.getAttribute('href');
+function keepSection() {locale.href = target + location.hash;}
+keepSection();
+window.addEventListener('hashchange',keepSection);
+const aliases = {award:'news',hobbies:'contact',service:'community',publication:'research',publications:'research'};
+const anchor = aliases[location.hash.slice(1)];
+if (typeof anchor === 'string') document.getElementById(anchor).scrollIntoView();
+</script>
+</body>
+</html>

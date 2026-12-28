@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealBench on two robot platforms · David Hong</title>
+<meta name="description" content="I helped design a library of 32 manipulation tasks and developed data and policy tools for a Franka 3 and an AgileX Cobot Magic.">
+<meta property="og:title" content="RealBench on two robot platforms · David Hong">
+<meta property="og:description" content="I helped design a library of 32 manipulation tasks and developed data and policy tools for a Franka 3 and an AgileX Cobot Magic.">
+<meta property="og:image" content="https://davids1896.github.io/davidhong.jpg">
+<link rel="alternate" hreflang="en" href="https://davids1896.github.io/realbench.html">
+<link rel="alternate" hreflang="zh-CN" href="https://davids1896.github.io/realbench-zh.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="styles.css?v=261228b">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E01MYK6N92"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-E01MYK6N92');
+</script>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">David Hong</a>
+<nav aria-label="Main"><a href="index.html#projects">Robots</a><a href="index.html#making">Side projects</a><a href="index.html#experience">Experience</a><a href="index.html#research">Research</a><a href="index.html#news">Highlights</a></nav>
+<div class="tools"><a id="locale" href="realbench-zh.html" lang="zh-CN">中文</a>
+<a class="cv" href="David-Hong-CV.pdf" download>CV<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a></div>
+</div></header>
+<main id="main" class="wrap study">
+<a class="back" href="index.html#realbench">← Selected projects</a>
+<div class="opening"><div><div class="label">BAAI · Robot learning</div><h1>RealBench on two robot platforms</h1><p class="lead">I helped design a library of 32 manipulation tasks and developed data and policy tools for a Franka 3 and an AgileX Cobot Magic.</p></div>
+<img src="assets/bench.svg" width="760" height="350" alt=""></div>
+<nav class="contents" aria-label="In this project"><a href="#tasks">Task design</a><a href="#recording">Recording</a><a href="#training">Training</a></nav><section id="tasks" class="chapter"><div class="label">Task design</div><div><h2>What makes a pickup difficult?</h2><p>Picking up a moving object tests visual tracking. Picking the right object for someone who is thirsty also tests language understanding. We organized the tasks into eight skills and three levels of difficulty so that a failure could be traced to a specific ability.</p><div class="matrix"><div><b>Vision</b><span>12</span><p>Pick an object from a moving belt.</p></div><div><b>Language</b><span>8</span><p>Choose an object that would quench thirst.</p></div><div><b>Dexterity</b><span>8</span><p>Fit a star-shaped block into its matching slot.</p></div><div><b>Physical reasoning</b><span>4</span><p>Predict which object moves faster down a slope.</p></div></div><p>I worked on evaluation criteria for task success, robustness and generalization to unseen objects. The number of demonstrations used for training varied by platform and task.</p></div></section>
+<section id="recording" class="chapter"><div class="label">Recording</div><div><h2>Keeping images and actions together</h2><p>On the Franka 3, I linked GELLO teleoperation to the recorder. Each trajectory includes front and wrist RGB-D streams, joint states, end-effector pose and gripper state. I stored the data in HDF5 and used JPEG compression for color frames.</p><p>A roughly 30-second demonstration went from about 9 GB to about 170 MB. I converted older recordings to the new format and screened for damaged files and unusually short trajectories. <a href="https://github.com/davids1896/data_conversion_for_robot_data">Robot data conversion tools<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></p></div></section>
+<section id="training" class="chapter"><div class="label">Training</div><div><h2>Building point clouds for DP3</h2><p>Some dual-arm recordings lacked depth. I used Depth Anything to estimate it, transformed points with camera extrinsics and filtered them to the workspace. The pipeline converted HDF5 demonstrations to Zarr for training.</p><div class="facts"><div><strong>29</strong><span>AgileX tasks converted</span></div><div><strong>18</strong><span>Franka tasks converted</span></div></div><p>Some tasks appear on both platforms. I trained DP3 policies for each platform, adapted the Franka pipeline for end-effector control and deployed DP3 on the dual-arm robot. I also wrote inference code for OpenVLA.</p></div></section>
+<footer id="contact">
+<h2>Get in touch</h2>
+<p>Away from the lab, I play tennis and swim. If you’re building a robot, planning a field test or looking for a hitting partner, I’d love to hear from you.</p>
+<div class="links"><a href="mailto:hdw26@mails.tsinghua.edu.cn"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h16v12H2z M2 5l8 6 8-6"/></svg>hdw26@mails.tsinghua.edu.cn</a><a href="https://www.linkedin.com/in/%E6%88%B4%E7%BB%B4-%E6%B4%AA-8329a2325/">LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="David-Hong-CV.pdf" download>Download CV<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a><a class="top" href="#home">Back to top<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l6-6 6 6m-6-6v13"/></svg></a></div>
+</footer>
+</main>
+<script>
+const demo = document.querySelector('.demo');
+if (demo) demo.addEventListener('click', () => {
+  const open = demo.getAttribute('aria-pressed') !== 'true';
+  demo.setAttribute('aria-pressed',String(open));
+  for (const item of demo.children) item.hidden = !item.hidden;
+});
+const locale = document.querySelector('#locale');
+const target = locale.getAttribute('href');
+function keepSection() {locale.href = target + location.hash;}
+keepSection();
+window.addEventListener('hashchange',keepSection);
+const aliases = {award:'news',hobbies:'contact',service:'community',publication:'research',publications:'research'};
+const anchor = aliases[location.hash.slice(1)];
+if (typeof anchor === 'string') document.getElementById(anchor).scrollIntoView();
+</script>
+</body>
+</html>

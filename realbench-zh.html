@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealBench 双平台真机评测 · 洪戴维</title>
+<meta name="description" content="我参与设计 32 项真机操作任务，并为 Franka 3 单臂与松灵 Cobot Magic 双臂开发数据采集、处理、模型训练与推理工具。">
+<meta property="og:title" content="RealBench 双平台真机评测 · 洪戴维">
+<meta property="og:description" content="我参与设计 32 项真机操作任务，并为 Franka 3 单臂与松灵 Cobot Magic 双臂开发数据采集、处理、模型训练与推理工具。">
+<meta property="og:image" content="https://davids1896.github.io/davidhong.jpg">
+<link rel="alternate" hreflang="en" href="https://davids1896.github.io/realbench.html">
+<link rel="alternate" hreflang="zh-CN" href="https://davids1896.github.io/realbench-zh.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="styles.css?v=261228b">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E01MYK6N92"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-E01MYK6N92');
+</script>
+</head>
+<body id="home">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="brand" href="zh.html"><img src="assets/mark.svg" width="33" height="33" alt="">洪戴维</a>
+<nav aria-label="主导航"><a href="zh.html#projects">机器人</a><a href="zh.html#making">小作品</a><a href="zh.html#experience">经历</a><a href="zh.html#research">研究</a><a href="zh.html#news">动态</a></nav>
+<div class="tools"><a id="locale" href="realbench.html" lang="en">English</a>
+<a class="cv" href="CV_David%20Hong.pdf" download>简历<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a></div>
+</div></header>
+<main id="main" class="wrap study">
+<a class="back" href="zh.html#realbench">← 代表项目</a>
+<div class="opening"><div><div class="label">北京智源 · 机器人学习</div><h1>RealBench 双平台真机评测</h1><p class="lead">我参与设计 32 项真机操作任务，并为 Franka 3 单臂与松灵 Cobot Magic 双臂开发数据采集、处理、模型训练与推理工具。</p></div>
+<img src="assets/bench.svg" width="760" height="350" alt=""></div>
+<nav class="contents" aria-label="本页目录"><a href="#tasks">任务设计</a><a href="#recording">遥操作采集</a><a href="#training">训练与推理</a></nav><section id="tasks" class="chapter"><div class="label">任务设计</div><div><h2>抓取任务究竟难在哪里？</h2><p>同样是抓取，从传送带取物考察动态目标定位，根据“我口渴了”选择物体还需要理解隐含意图。我们将任务按 8 项子能力和三级难度组织，用来区分模型在哪个环节遇到了困难。</p><div class="matrix"><div><b>视觉</b><span>12</span><p>从传送带取下运动中的物体。</p></div><div><b>语言</b><span>8</span><p>根据口渴的描述选出饮料。</p></div><div><b>动作</b><span>8</span><p>将五角星柱放进对应凹槽。</p></div><div><b>物理推理</b><span>4</span><p>判断球体与方块在斜坡上的运动差异。</p></div></div><p>我参与设计任务成功率、鲁棒性和未见物体泛化能力等评价指标。不同本体适用的任务和实际进入训练的示范各有不同。</p></div></section>
+<section id="recording" class="chapter"><div class="label">遥操作采集</div><div><h2>让图像与动作保持对应</h2><p>在 Franka 3 上，我把 GELLO 遥操作和采集程序接通，记录正面和腕部 RGB-D 图像、关节状态、末端位姿与夹爪开合。用 HDF5 统一存储，并对彩色图像进行 JPEG 压缩。</p><p>同样约 30 秒的示范，文件从约 9 GB 缩至约 170 MB。我将历史示范迁移到新格式，并筛查损坏文件和异常短轨迹。 <a href="https://github.com/davids1896/data_conversion_for_robot_data">机器人数据转换工具<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></p></div></section>
+<section id="training" class="chapter"><div class="label">训练与推理</div><div><h2>从双视角示范到 DP3 点云输入</h2><p>松灵的部分示范缺少深度图。我引入 Depth Anything 估计深度，根据相机外参变换点云并裁剪工作区，将 HDF5 示范转为 Zarr 训练数据。</p><div class="facts"><div><strong>29</strong><span>松灵完成转换的任务</span></div><div><strong>18</strong><span>Franka 完成转换的任务</span></div></div><p>两个平台的任务有重合。我分别训练 DP3 策略，在 Franka 上适配末端位姿控制，完成松灵双臂的 DP3 真机部署，并编写 OpenVLA 推理程序。</p></div></section>
+<footer id="contact">
+<h2>联系我</h2>
+<p>实验室之外，我喜欢打网球和游泳。想聊机器人、一起做户外测试，或者刚好缺个球友，都可以给我写信。</p>
+<div class="links"><a href="mailto:hdw26@mails.tsinghua.edu.cn"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h16v12H2z M2 5l8 6 8-6"/></svg>hdw26@mails.tsinghua.edu.cn</a><a href="https://www.linkedin.com/in/%E6%88%B4%E7%BB%B4-%E6%B4%AA-8329a2325/">LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="CV_David%20Hong.pdf" download>下载简历<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a><a class="top" href="#home">回到顶部<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l6-6 6 6m-6-6v13"/></svg></a></div>
+</footer>
+</main>
+<script>
+const demo = document.querySelector('.demo');
+if (demo) demo.addEventListener('click', () => {
+  const open = demo.getAttribute('aria-pressed') !== 'true';
+  demo.setAttribute('aria-pressed',String(open));
+  for (const item of demo.children) item.hidden = !item.hidden;
+});
+const locale = document.querySelector('#locale');
+const target = locale.getAttribute('href');
+function keepSection() {locale.href = target + location.hash;}
+keepSection();
+window.addEventListener('hashchange',keepSection);
+const aliases = {award:'news',hobbies:'contact',service:'community',publication:'research',publications:'research'};
+const anchor = aliases[location.hash.slice(1)];
+if (typeof anchor === 'string') document.getElementById(anchor).scrollIntoView();
+</script>
+</body>
+</html>
