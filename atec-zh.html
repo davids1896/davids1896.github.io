@@ -2,62 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小云的山径巡路与抓取 · 洪戴维</title>
-<meta name="description" content="我带领清华青云战队研制了双足机器人“小云”。它要沿山径行走，靠近垃圾后停稳、下蹲、拾取，再把垃圾带到指定位置投放。">
-<meta property="og:title" content="小云的山径巡路与抓取 · 洪戴维">
-<meta property="og:description" content="我带领清华青云战队研制了双足机器人“小云”。它要沿山径行走，靠近垃圾后停稳、下蹲、拾取，再把垃圾带到指定位置投放。">
-<meta property="og:image" content="https://davids1896.github.io/davidhong.jpg">
-<link rel="alternate" hreflang="en" href="https://davids1896.github.io/atec.html">
-<link rel="alternate" hreflang="zh-CN" href="https://davids1896.github.io/atec-zh.html">
-<link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="styles.css?v=261228b">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E01MYK6N92"></script>
+<title>洪戴维 · ATEC</title>
+<link rel="canonical" href="https://davids1896.github.io/zh.html#atec">
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments)}
-gtag('js',new Date());
-gtag('config','G-E01MYK6N92');
+const section = location.hash.slice(1);
+const id = 'hardware navigation grasp simulation team'.split(' ').includes(section) ? section : 'atec';
+location.replace('zh.html#' + id);
 </script>
+<noscript><meta http-equiv="refresh" content="0;url=zh.html#atec"></noscript>
 </head>
-<body id="home">
-<a class="skip" href="#main">跳到正文</a>
-<header><div class="wrap bar">
-<a class="brand" href="zh.html"><img src="assets/mark.svg" width="33" height="33" alt="">洪戴维</a>
-<nav aria-label="主导航"><a href="zh.html#projects">机器人</a><a href="zh.html#making">小作品</a><a href="zh.html#experience">经历</a><a href="zh.html#research">研究</a><a href="zh.html#news">动态</a></nav>
-<div class="tools"><a id="locale" href="atec.html" lang="en">English</a>
-<a class="cv" href="CV_David%20Hong.pdf" download>简历<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a></div>
-</div></header>
-<main id="main" class="wrap study">
-<a class="back" href="zh.html#atec">← 代表项目</a>
-<div class="opening"><div><div class="label">清华大学 · ATEC 2026 · 青云战队队长</div><h1>小云的山径巡路与抓取</h1><p class="lead">我带领清华青云战队研制了双足机器人“小云”。它要沿山径行走，靠近垃圾后停稳、下蹲、拾取，再把垃圾带到指定位置投放。</p></div>
-<img src="assets/trail.svg" width="760" height="350" alt=""></div>
-<nav class="contents" aria-label="本页目录"><a href="#hardware">整机集成</a><a href="#navigation">山径导航</a><a href="#grasp">移动抓取</a><a href="#simulation">仿真与评测</a><a href="#team">团队建设</a></nav><section id="hardware" class="chapter"><div class="label">整机集成</div><div><h2>把机械臂装上双足平台</h2><p>我在 TRON2 上集成 PiPER X 机械臂、深度相机、激光雷达与 Jetson AGX Orin。机械臂要够得到地面，又要给相机和雷达留出视野。我负责供电、线束设计和整机走线，并参与搭建早期多相机标定流程。</p><p>从拾取到投放之间，机器人需要临时存放物体。我设计了机载垃圾暂存机构，完成三维建模、CNC 加工、3D 打印与装配调试。</p></div></section>
-<section id="navigation" class="chapter"><div class="label">山径导航</div><div><h2>一次观测超时，为什么会让整段巡路退出？</h2><p>我承担了大部分户外导航联调。最初，机器人常常只走几步就停下。把控制状态与传感器时间戳对齐后，我发现即使里程计数据正常，边界估计晚到几十毫秒也可能触发整个任务退出。</p><p>我将短暂异常改成停车并保留任务，等边界与新路径都通过校验再续走。路径持续丢失时，机器人原地转向搜路。另用行进方向拦截反向路径，结合 StairNet 与深度几何判断台阶并切换步态。</p><div class="facts"><div><strong>200 m+</strong><span>实机行进距离</span></div><div><strong>9</strong><span>自主恢复次数</span></div><div><strong>9:50</strong><span>总时长（分:秒）</span></div></div><p>三项数据来自 12 月 8 日同一次户外实测，时长包含停车与恢复。将控制状态与 ROS 2 位姿记录对齐，对相邻位置间的水平距离求和得到行进里程。</p></div></section>
-<section id="grasp" class="chapter"><div class="label">移动抓取</div><div><h2>先找一个机械臂够得到的观察位姿</h2><p>在亦庄演示期间，我重点联调了从行走到机械臂作业的切换。根据激光里程计确认下蹲完成、机身稳定，才允许机械臂启动。我还在 Jetson Orin 上开发流式语音交互模块，用语音指令触发拾取与投放。</p><p>腕部相机用固定姿态复扫时，机械臂有时会碰到关节限位或发生干涉。我增加了不同高度和水平偏移的候选位姿，结合逆运动学与碰撞检测，在同一批 30 组历史扫描上比较。</p><div class="bars"><div><span>固定位姿</span><i style="--value:60%"></i><b>18/30 · 60%</b></div><div><span>多候选位姿</span><i style="--value:93%"></i><b>28/30 · 93%</b></div></div><p>图中统计的是至少有一个观察位姿可达且无碰撞的扫描占比。完整联调还覆盖识别、停靠、下蹲、复扫、拾取和投放，我带队开展了 200 余次分项与整机测试。 <a href="https://kfqgw.beijing.gov.cn/zwgkkfq/ztzl/lqztkfq/lqzx/zxxx/202612/t20261201_4961720.html">亦庄现场报道<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></p></div></section>
-<section id="simulation" class="chapter"><div class="label">仿真与评测</div><div><h2>沿重建山径评测感知算法</h2><p>我从 168 个 3DGS 分块解码出近一亿个高斯中心，抽样与激光点云地面模型比对高程。沿 1.22 公里参考路线用 gsplat 渲染机器人视角 RGB-D 序列，评测道路分割与台阶检测。在定位实验中，我在 49 个位置进行了 1,568 次 ICP 与 GICP 配准测试。</p><p>线上赛中，我统筹行走运控、自主导航与越障状态机开发。在 Isaac Lab 采集 100 条示范训练 ACT，控制 Piper 机械臂依次抓取三件物体入篮，L0 Task E 获 18/18 分。</p></div></section>
-<section id="team" class="chapter"><div class="label">团队建设</div><div><h2>两支战队，三地备赛</h2><p>我负责清华青云、青岚两队全员招募，带领青云六组研发。我向逐际动力、求之科技等争取机械臂、相机和激光雷达等设备赞助，统筹青云采购及两队联合采购，协调上海交通大学、香港科技大学实验场地和赴港差旅、设备通关与跨境运输。</p><p>我还维护战队的模型服务中转站与 GPU 服务器，负责驱动适配、资源调度、网络排障和数据迁移。青云晋级香港总决赛，青岚获得总冠军。 <a href="https://www.cpr.cuhk.edu.hk/sc/press/cuhks-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/">赛事报道<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></p></div></section>
-<footer id="contact">
-<h2>联系我</h2>
-<p>实验室之外，我喜欢打网球和游泳。想聊机器人、一起做户外测试，或者刚好缺个球友，都可以给我写信。</p>
-<div class="links"><a href="mailto:hdw26@mails.tsinghua.edu.cn"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h16v12H2z M2 5l8 6 8-6"/></svg>hdw26@mails.tsinghua.edu.cn</a><a href="https://www.linkedin.com/in/%E6%88%B4%E7%BB%B4-%E6%B4%AA-8329a2325/">LinkedIn<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="https://www.xiaohongshu.com/user/profile/6023715f000000000101eb4b">小红书<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="CV_David%20Hong.pdf" download>下载简历<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a><a class="top" href="#home">回到顶部<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l6-6 6 6m-6-6v13"/></svg></a></div>
-</footer>
-</main>
-<script>
-const demo = document.querySelector('.demo');
-if (demo) demo.addEventListener('click', () => {
-  const open = demo.getAttribute('aria-pressed') !== 'true';
-  demo.setAttribute('aria-pressed',String(open));
-  for (const item of demo.children) item.hidden = !item.hidden;
-});
-const locale = document.querySelector('#locale');
-const target = locale.getAttribute('href');
-function keepSection() {locale.href = target + location.hash;}
-keepSection();
-window.addEventListener('hashchange',keepSection);
-const aliases = {award:'news',hobbies:'contact',service:'community',publication:'research',publications:'research'};
-const anchor = aliases[location.hash.slice(1)];
-if (typeof anchor === 'string') document.getElementById(anchor).scrollIntoView();
-</script>
-</body>
+<body><a href="zh.html#atec">查看项目</a></body>
 </html>
